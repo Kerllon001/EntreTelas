@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>EntreTelas · Comparador de capturas</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/estilo.css">
+  <script src="/controles.js" defer></script>
+</head>
+<body>
+  <header class="barra"><div class="largura topo">
+    <div class="marca"><span class="simbolo" aria-hidden="true"></span>EntreTelas</div>
+  </div></header>
+  <main class="largura">
+    <div class="intro">
+      <div><h1>Comparar capturas</h1><p>Localize as regiões que mudaram entre duas versões de uma tela.</p></div>
+    </div>
+    <div class="layout">
+      <form id="formulario" class="painel config">
+        <div class="entradas">
+          <h2>Imagens de entrada</h2>
+          <p class="ajuda">PNG ou JPEG de mesma dimensão, até 4 MP e 32 MiB por arquivo.</p>
+          <div class="seletor"><label for="referencia">Referência</label><div class="arquivo"><span id="nome-ref">Selecionar imagem…</span><span class="trocar" aria-hidden="true">Escolher</span><input id="referencia" type="file" accept="image/png,image/jpeg" aria-describedby="nome-ref"></div></div>
+          <div class="seletor"><label for="atual">Captura atual</label><div class="arquivo"><span id="nome-atual">Selecionar imagem…</span><span class="trocar" aria-hidden="true">Escolher</span><input id="atual" type="file" accept="image/png,image/jpeg" aria-describedby="nome-atual"></div></div>
+        </div>
+        <div class="parametros">
+          <h2>Parâmetros</h2>
+          <div class="campo"><div class="linha"><label for="limiar">Limiar de diferença</label><output id="valor-limiar" for="limiar">24</output></div>
+            <input id="limiar" type="range" min="1" max="255" value="24" aria-describedby="ajuda-limiar">
+            <p class="ajuda" id="ajuda-limiar">Valores menores detectam variações de cor mais sutis.</p>
+          </div>
+          <div class="campo"><label for="area">Área mínima da região</label><div class="numerico"><input id="area" type="number" min="1" max="4000000" step="1" value="40" required aria-describedby="ajuda-area"><span>pixels</span></div>
+            <p class="ajuda" id="ajuda-area">Regiões menores que esse limite são descartadas.</p>
+          </div>
+          <button class="primario" id="analisar" type="submit"><span class="play" aria-hidden="true"></span>Analisar capturas</button>
+        </div>
+      </form>
+      <section class="painel resultado" aria-labelledby="titulo-resultado">
+        <div class="cab-resultado"><div><h2 id="titulo-resultado">Resultado da análise</h2><p id="mensagem" class="mensagem" role="status" aria-live="polite">Escolha a referência e a captura atual.</p></div><span id="dimensoes" class="dimensoes" hidden></span></div>
+        <div id="erro" role="alert" hidden></div>
+        <div class="metricas" aria-label="Métricas da comparação">
+          <div><span>Regiões detectadas</span><strong id="qtd">—</strong></div>
+          <div><span>Pixels alterados</span><strong id="pixels">—</strong></div>
+          <div><span>Tempo da análise</span><strong id="tempo">—</strong></div>
+        </div>
+        <div class="visual">
+          <div class="modos" role="group" aria-label="Modo de visualização">
+            <button type="button" data-modo="anotada" aria-pressed="true">Resultado anotado</button>
+            <button type="button" data-modo="mascara" aria-pressed="false">Máscara</button>
+            <button type="button" data-modo="originais" aria-pressed="false">Lado a lado</button>
+          </div>
+          <div id="palco"><p class="vazio">Escolha as imagens e execute a análise.</p></div>
+          <p id="legenda" class="legenda"></p>
+          <details id="detalhes" hidden><summary>Coordenadas das regiões</summary>
+            <p class="ajuda">Coordenadas na imagem original orientada. A origem fica no canto superior esquerdo. Os limites direito e inferior são exclusivos.</p>
+            <div class="rolagem"><table><thead><tr><th>Região</th><th>x inicial</th><th>y inicial</th><th>x final</th><th>y final</th></tr></thead><tbody id="regioes"></tbody></table></div>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
